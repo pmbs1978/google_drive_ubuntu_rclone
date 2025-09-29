@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="pt" style="scroll-behavior: smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale-1.0" />
+    <title>Google Drive no Ubuntu com rclone</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-900 text-gray-300 flex">
+    <main class="flex-1 p-8 md:p-12">
+      <div class="max-w-4xl mx-auto">
+        <h1 class="text-4xl md:text-5xl font-bold text-white mb-8">
+          Google Drive no Ubuntu com rclone
+        </h1>
+        <!-- Aqui será inserido o conteúdo principal -->
+        <section id="tutorial-completo-google-drive-ubuntu-rclone">
+          <h2
+            class="text-3xl font-bold text-white mt-12 mb-6 pb-2 border-b border-gray-700"
+          >
+            🚀 Tutorial Completo – Google Drive no Ubuntu com rclone (1 ou
+            várias contas, montagem no arranque)
+          </h2>
+
+          <h3 class="text-2xl font-bold text-white mt-8 mb-4">
+            1. Introdução ao rclone e Google Drive
+          </h3>
+          <p class="mb-4 text-gray-300 leading-relaxed">
+            O <code class="text-gray-200 font-mono">rclone</code> é uma
+            ferramenta de linha de comandos poderosa que permite sincronizar e
+            montar diferentes serviços de armazenamento em nuvem, incluindo o
+            Google Drive. No Ubuntu, é a solução mais completa para quem precisa
+            integrar o Google Drive diretamente no sistema de ficheiros.
+          </p>
+          <ul class="list-disc list-inside space-y-3 mb-4 pl-4">
+            <li>
+              Permite configurar várias contas em simultâneo (pessoal, trabalho,
+              partilhadas).
+            </li>
+            <li>
+              Integração com
+              <code class="text-gray-200 font-mono">systemd</code> para montagem
+              automática no arranque.
+            </li>
+            <li>
+              Funciona de forma transparente, como se fosse uma pasta local.
+            </li>
+          </ul>
+
+          <h3 class="text-2xl font-bold text-white mt-8 mb-4">
+            2. Instalar o rclone e FUSE3
+          </h3>
+          <p class="mb-4 text-gray-300 leading-relaxed">
+            Instala o <code class="text-gray-200 font-mono">rclone</code> e o
+            suporte a FUSE3 (necessário para montar as pastas):
+          </p>
+          <div class="bg-gray-800 rounded-lg p-4 overflow-x-auto mb-4 relative">
+            <button
+              onclick="navigator.clipboard.writeText('sudo apt update\nsudo apt install -y rclone fuse3')"
+              class="absolute top-2 right-2 text-xs bg-gray-700 hover:bg-gray-600 text-gray-200 px-2 py-1 rounded"
+            >
+              Copiar
+            </button>
+            <code class="text-gray-200 font-mono"
+              >sudo apt update<br />sudo apt install -y rclone fuse3</code
+            >
+          </div>
+          <p class="mb-4 text-gray-300 leading-relaxed">
+            Verifica a instalação:
+          </p>
+          <div class="bg-gray-800 rounded-lg p-4 overflow-x-auto mb-4 relative">
+            <button
+              onclick="navigator.clipboard.writeText('rclone version')"
+              class="absolute top-2 right-2 text-xs bg-gray-700 hover:bg-gray-600 text-gray-200 px-2 py-1 rounded"
+            >
+              Copiar
+            </button>
+            <code class="text-gray-200 font-mono">rclone version</code>
+          </div>
+
+          <h3 class="text-2xl font-bold text-white mt-8 mb-4">
+            3. Configurar cada conta Google Drive no rclone
+          </h3>
+          <p class="mb-4 text-gray-300 leading-relaxed">
+            Para configurar uma ou mais contas:
+          </p>
+          <div class="bg-gray-800 rounded-lg p-4 overflow-x-auto mb-4 relative">
+            <button
+              onclick="navigator.clipboard.writeText('rclone config')"
+              class="absolute top-2 right-2 text-xs bg-gray-700 hover:bg-gray-600 text-gray-200 px-2 py-1 rounded"
+            >
+              Copiar
+            </button>
+            <code class="text-gray-200 font-mono">rclone config</code>
+          </div>
+          <p class="mb-4 text-gray-300 leading-relaxed">
+            Passos no menu interativo:
+          </p>
+          <ul class="list-disc list-inside space-y-3 mb-4 pl-4">
+            <li><code class="text-gray-200 font-mono">n</code> (New remote)</li>
+            <li>
+              Nome → dá um nome único (ex.:
+              <code class="text-gray-200 font-mono">gdrive_pessoal</code>,
+              <code class="text-gray-200 font-mono">gdrive_trabalho</code>)
+            </li>
+            <li>
+              Storage → escreve
+              <code class="text-gray-200 font-mono">drive</code>
+            </li>
+            <li>
+              Scope → escolhe
+              <code class="text-gray-200 font-mono">1</code> (full access)
+            </li>
+            <li>
+              Deixa <code class="text-gray-200 font-mono">client_id</code> e
+              <code class="text-gray-200 font-mono">client_secret</code> em
+              branco
+            </li>
+            <li>
+              "Use auto config?" →
+              <code class="text-gray-200 font-mono">y</code> (abre o navegador)
+            </li>
+            <li>Faz login e copia o código de autorização</li>
+            <li>
+              Confirma → vais ver os remotes criados no ficheiro de configuração
+            </li>
+          </ul>
+          <p class="mb-4 text-gray-300 leading-relaxed">
+            👉 Lista todos os remotes criados:
+          </p>
+          <div class="bg-gray-800 rounded-lg p-4 overflow-x-auto mb-4 relative">
+            <button
+              onclick="navigator.clipboard.writeText('rclone listremotes')"
+              class="absolute top-2 right-2 text-xs bg-gray-700 hover:bg-gray-600 text-gray-200 px-2 py-1 rounded"
+            >
+              Copiar
+            </button>
+            <code class="text-gray-200 font-mono">rclone listremotes</code>
+          </div>
+          <p class="mb-4 text-gray-300 leading-relaxed">Exemplo de saída:</p>
+          <div class="bg-gray-800 rounded-lg p-4 overflow-x-auto mb-4 relative">
+            <button
+              onclick="navigator.clipboard.writeText('gdrive_pessoal:\ngdrive_trabalho:')"
+              class="absolute top-2 right-2 text-xs bg-gray-700 hover:bg-gray-600 text-gray-200 px-2 py-1 rounded"
+            >
+              Copiar
+            </button>
+            <code class="text-gray-200 font-mono"
+              >gdrive_pessoal:<br />gdrive_trabalho:</code
+            >
+          </div>
+
+          <h3 class="text-2xl font-bold text-white mt-8 mb-4">
+            4. Criar pasta de montagem
+          </h3>
+          <div class="bg-gray-800 rounded-lg p-4 overflow-x-auto mb-4 relative">
+            <button
+              onclick="navigator.clipboard.writeText('mkdir -p ~/GoogleDrive')"
+              class="absolute top-2 right-2 text-xs bg-gray-700 hover:bg-gray-600 text-gray-200 px-2 py-1 rounded"
+            >
+              Copiar
+            </button>
+            <code class="text-gray-200 font-mono">mkdir -p ~/GoogleDrive</code>
+          </div>
+          <p class="mb-4 text-gray-300 leading-relaxed">
+            Não precisas criar subpastas manualmente — o serviço
+            <code class="text-gray-200 font-mono">systemd</code> tratará disso.
+          </p>
+
+          <h3 class="text-2xl font-bold text-white mt-8 mb-4">
+            5. Criar serviço systemd genérico (template)
+          </h3>
+          <p class="mb-4 text-gray-300 leading-relaxed">
+            Cria um ficheiro de serviço reutilizável para todas as contas:
+          </p>
+          <div class="bg-gray-800 rounded-lg p-4 overflow-x-auto mb-4 relative">
+            <button
+              onclick="navigator.clipboard.writeText('mkdir -p ~/.config/systemd/user\nnano ~/.config/systemd/user/rclone@.service')"
+              class="absolute top-2 right-2 text-xs bg-gray-700 hover:bg-gray-600 text-gray-200 px-2 py-1 rounded"
+            >
+              Copiar
+            </button>
+            <code class="text-gray-200 font-mono"
+              >mkdir -p ~/.config/systemd/user<br />nano
+              ~/.config/systemd/user/rclone@.service</code
+            >
+          </div>
+          <p class="mb-4 text-gray-300 leading-relaxed">
+            Conteúdo do ficheiro:
+          </p>
+          <div class="bg-gray-800 rounded-lg p-4 overflow-x-auto mb-4 relative">
+            <button
+              onclick="navigator.clipboard.writeText('[Unit]\nDescription=Montar rclone remote %i\nAfter=network-online.target\n\n[Service]\nType=simple\nExecStartPre=/bin/mkdir -p %h/GoogleDrive/%i %h/.local/share/rclone\nExecStart=/usr/bin/rclone mount %i: %h/GoogleDrive/%i --vfs-cache-mode writes --log-file %h/.local/share/rclone/rclone-%i.log --log-level INFO\nRestart=always\nRestartSec=10\n\n[Install]\nWantedBy=default.target')"
+              class="absolute top-2 right-2 text-xs bg-gray-700 hover:bg-gray-600 text-gray-200 px-2 py-1 rounded"
+            >
+              Copiar
+            </button>
+            <code class="text-gray-200 font-mono"
+              >[Unit]<br />Description=Montar rclone remote %i<br />After=network-online.target<br /><br />[Service]<br />Type=simple<br />ExecStartPre=/bin/mkdir
+              -p %h/GoogleDrive/%i %h/.local/share/rclone<br />ExecStart=/usr/bin/rclone
+              mount %i: %h/GoogleDrive/%i --vfs-cache-mode writes --log-file
+              %h/.local/share/rclone/rclone-%i.log --log-level INFO<br />Restart=always<br />RestartSec=10<br /><br />[Install]<br />WantedBy=default.target</code
+            >
+          </div>
+          <p class="mb-4 text-gray-300 leading-relaxed">
+            <strong>Como funciona:</strong>
+          </p>
+          <ul class="list-disc list-inside space-y-3 mb-4 pl-4">
+            <li>
+              <code class="text-gray-200 font-mono">%i</code> → substituído pelo
+              nome do remote
+            </li>
+            <li>
+              Cada conta será montada em
+              <code class="text-gray-200 font-mono"
+                >~/GoogleDrive/&lt;nome-do-remote&gt;</code
+              >
+            </li>
+            <li>
+              Logs ficam em
+              <code class="text-gray-200 font-mono"
+                >~/.local/share/rclone/</code
+              >
+            </li>
+          </ul>
+
+          <h3 class="text-2xl font-bold text-white mt-8 mb-4">
+            6. Ativar montagem no arranque para cada conta
+          </h3>
+          <p class="mb-4 text-gray-300 leading-relaxed">Conta pessoal:</p>
+          <div class="bg-gray-800 rounded-lg p-4 overflow-x-auto mb-4 relative">
+            <button
+              onclick="navigator.clipboard.writeText('systemctl --user daemon-reload\nsystemctl --user enable --now rclone@gdrive_pessoal')"
+              class="absolute top-2 right-2 text-xs bg-gray-700 hover:bg-gray-600 text-gray-200 px-2 py-1 rounded"
+            >
+              Copiar
+            </button>
+            <code class="text-gray-200 font-mono"
+              >systemctl --user daemon-reload<br />systemctl --user enable --now
+              rclone@gdrive_pessoal</code
+            >
+          </div>
+          <p class="mb-4 text-gray-300 leading-relaxed">Conta trabalho:</p>
+          <div class="bg-gray-800 rounded-lg p-4 overflow-x-auto mb-4 relative">
+            <button
+              onclick="navigator.clipboard.writeText('systemctl --user enable --now rclone@gdrive_trabalho')"
+              class="absolute top-2 right-2 text-xs bg-gray-700 hover:bg-gray-600 text-gray-200 px-2 py-1 rounded"
+            >
+              Copiar
+            </button>
+            <code class="text-gray-200 font-mono"
+              >systemctl --user enable --now rclone@gdrive_trabalho</code
+            >
+          </div>
+
+          <h3 class="text-2xl font-bold text-white mt-8 mb-4">
+            7. Comandos úteis
+          </h3>
+          <ul class="list-disc list-inside space-y-3 mb-4 pl-4">
+            <li>
+              <div
+                class="bg-gray-800 rounded-lg p-4 overflow-x-auto mb-4 relative"
+              >
+                <button
+                  onclick="navigator.clipboard.writeText('systemctl --user status rclone@gdrive_pessoal')"
+                  class="absolute top-2 right-2 text-xs bg-gray-700 hover:bg-gray-600 text-gray-200 px-2 py-1 rounded"
+                >
+                  Copiar
+                </button>
+                <code class="text-gray-200 font-mono"
+                  >systemctl --user status rclone@gdrive_pessoal</code
+                >
+              </div>
+            </li>
+            <li>
+              <div
+                class="bg-gray-800 rounded-lg p-4 overflow-x-auto mb-4 relative"
+              >
+                <button
+                  onclick="navigator.clipboard.writeText('systemctl --user restart rclone@gdrive_pessoal')"
+                  class="absolute top-2 right-2 text-xs bg-gray-700 hover:bg-gray-600 text-gray-200 px-2 py-1 rounded"
+                >
+                  Copiar
+                </button>
+                <code class="text-gray-200 font-mono"
+                  >systemctl --user restart rclone@gdrive_pessoal</code
+                >
+              </div>
+            </li>
+            <li>
+              <div
+                class="bg-gray-800 rounded-lg p-4 overflow-x-auto mb-4 relative"
+              >
+                <button
+                  onclick="navigator.clipboard.writeText('tail -f ~/.local/share/rclone/rclone-gdrive_pessoal.log')"
+                  class="absolute top-2 right-2 text-xs bg-gray-700 hover:bg-gray-600 text-gray-200 px-2 py-1 rounded"
+                >
+                  Copiar
+                </button>
+                <code class="text-gray-200 font-mono"
+                  >tail -f ~/.local/share/rclone/rclone-gdrive_pessoal.log</code
+                >
+              </div>
+            </li>
+            <li>
+              <div
+                class="bg-gray-800 rounded-lg p-4 overflow-x-auto mb-4 relative"
+              >
+                <button
+                  onclick="navigator.clipboard.writeText('mount | grep rclone')"
+                  class="absolute top-2 right-2 text-xs bg-gray-700 hover:bg-gray-600 text-gray-200 px-2 py-1 rounded"
+                >
+                  Copiar
+                </button>
+                <code class="text-gray-200 font-mono">mount | grep rclone</code>
+              </div>
+            </li>
+          </ul>
+
+          <h3 class="text-2xl font-bold text-white mt-8 mb-4">
+            8. Ativar todas as contas de uma vez
+          </h3>
+          <div class="bg-gray-800 rounded-lg p-4 overflow-x-auto mb-4 relative">
+            <button
+              onclick="navigator.clipboard.writeText(`for remote in $(rclone listremotes | sed 's/://'); do
+  systemctl --user enable --now rclone@$remote
+done`)"
+              class="absolute top-2 right-2 text-xs bg-gray-700 hover:bg-gray-600 text-gray-200 px-2 py-1 rounded"
+            >
+              Copiar
+            </button>
+
+            <code class="text-gray-200 font-mono"
+              >for remote in $(rclone listremotes | sed 's/://'); do<br />&nbsp;&nbsp;systemctl
+              --user enable --now rclone@$remote<br />done</code
+            >
+          </div>
+
+          <h3 class="text-2xl font-bold text-white mt-8 mb-4">🎯 Resumo</h3>
+          <ul class="list-disc list-inside space-y-3 mb-4 pl-4">
+            <li>
+              <code class="text-gray-200 font-mono">rclone config</code> →
+              configurar cada conta com nomes diferentes.
+            </li>
+            <li>
+              <code class="text-gray-200 font-mono">rclone@.service</code> →
+              serviço genérico.
+            </li>
+            <li>
+              <code class="text-gray-200 font-mono"
+                >systemctl --user enable --now rclone@NOME</code
+              >
+              → ativa no arranque.
+            </li>
+            <li>
+              <code class="text-gray-200 font-mono"
+                >for remote in $(rclone listremotes)</code
+              >
+              → ativa todas as contas de uma vez.
+            </li>
+          </ul>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
